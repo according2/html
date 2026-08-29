@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HTML Editor – GitHub Theme</title>
+  <style>
+    /* ========== GITHUB LIGHT THEME ========== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      background: #ffffff;
+      color: #24292f;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* ========== HEADER ========== */
+    .app-header {
+      padding: 8px 16px;
+      border-bottom: 1px solid #d0d7de;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      gap: 12px;
+    }
+    .app-header .title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #24292f;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .app-header .title::before {
+      content: '';
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      background: #24292f;
+      border-radius: 50%;
+      opacity: 0.7;
+    }
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .icon-btn {
+      background: #f6f8fa;
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      font-family: inherit;
+      color: #24292f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      text-decoration: none;
+      line-height: 1;
+    }
+    .icon-btn:hover {
+      background: #f3f4f6;
+      border-color: #c9cdd3;
+    }
+    .icon-btn:active {
+      background: #eaeef2;
+      border-color: #afb8c1;
+    }
+
+    /* Blue preview button */
+    .preview-btn {
+      background: #0969da;
+      border: 1px solid #0969da;
+      color: #ffffff;
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      font-family: inherit;
+      white-space: nowrap;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .preview-btn:hover {
+      background: #0860ca;
+      border-color: #0860ca;
+    }
+    .preview-btn:active {
+      background: #0757b8;
+      border-color: #0757b8;
+    }
+
+    /* ========== MAIN CONTAINER ========== */
+    .editor-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+      gap: 12px;
+      max-width: 900px;
+      margin: 0 auto;
+      width: 100%;
+      min-height: 0;
+    }
+
+    /* ========== TOOLBAR ========== */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex-shrink: 0;
+      align-items: center;
+    }
+    .tool-btn {
+      background: #f6f8fa;
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      font-family: inherit;
+      white-space: nowrap;
+      color: #24292f;
+      text-decoration: none;
+    }
+    .tool-btn:hover {
+      background: #f3f4f6;
+      border-color: #c9cdd3;
+    }
+    .tool-btn:active {
+      background: #eaeef2;
+      border-color: #afb8c1;
+    }
+    .tool-btn.primary {
+      background: #1f883d;
+      border-color: #1f883d;
+      color: #ffffff;
+    }
+    .tool-btn.primary:hover {
+      background: #1a7f37;
+      border-color: #1a7f37;
+    }
+    .tool-btn.primary:active {
+      background: #187733;
+      border-color: #187733;
+    }
+
+    /* Filename wrapper */
+    .filename-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      flex-shrink: 0;
+      margin-left: auto;
+    }
+    .filename-wrapper label {
+      color: #57606a;
+      font-weight: 500;
+    }
+    .filename-wrapper input {
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 12px;
+      font-family: 'SFMono-Regular', Consolas, monospace;
+      width: 100px;
+      outline: none;
+      background: #ffffff;
+      color: #24292f;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .filename-wrapper input:focus {
+      border-color: #0969da;
+      box-shadow: 0 0 0 3px rgba(9, 105, 218, 0.1);
+    }
+    .file-ext-select {
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 12px;
+      font-family: 'SFMono-Regular', Consolas, monospace;
+      background: #ffffff;
+      color: #24292f;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .file-ext-select:focus {
+      border-color: #0969da;
+      box-shadow: 0 0 0 3px rgba(9, 105, 218, 0.1);
+    }
+
+    /* ========== EDITOR AREA ========== */
+    .editor-box {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      overflow: hidden;
+      min-height: 0;
+      background: #ffffff;
+    }
+    .editor-box .pane-label {
+      padding: 6px 12px;
+      background: #f6f8fa;
+      border-bottom: 1px solid #d0d7de;
+      font-size: 12px;
+      font-weight: 500;
+      color: #57606a;
+      flex-shrink: 0;
+    }
+    .code-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      resize: none;
+      padding: 12px;
+      font-family: 'SFMono-Regular', Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      white-space: pre;
+      overflow: auto;
+      background: #ffffff;
+      color: #24292f;
+      min-height: 0;
+    }
+    .code-input::placeholder {
+      color: #8c959f;
+    }
+
+    /* ========== PREVIEW OVERLAY ========== */
+    .preview-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.98);
+      z-index: 1000;
+      display: none;
+      flex-direction: column;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    }
+    .preview-overlay.active {
+      display: flex;
+    }
+    .preview-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 16px;
+      border-bottom: 1px solid #d0d7de;
+      background: #f6f8fa;
+    }
+    .preview-header h2 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #24292f;
+      margin: 0;
+    }
+    /* Red close button */
+    .preview-close {
+      background: #d73a49;
+      border: 1px solid #d73a49;
+      border-radius: 6px;
+      padding: 4px 12px;
+      font-size: 12px;
+      cursor: pointer;
+      font-family: inherit;
+      color: #ffffff;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .preview-close:hover {
+      background: #c92e3d;
+      border-color: #c92e3d;
+    }
+    .preview-close:active {
+      background: #b52a37;
+      border-color: #b52a37;
+    }
+    .preview-frame {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: #ffffff;
+    }
+    .preview-footer {
+      padding: 8px;
+      text-align: center;
+      border-top: 1px solid #d0d7de;
+      background: #f6f8fa;
+    }
+    .preview-footer button {
+      background: none;
+      border: none;
+      color: #0969da;
+      cursor: pointer;
+      font-size: 12px;
+      font-family: inherit;
+      text-decoration: none;
+    }
+    .preview-footer button:hover {
+      text-decoration: underline;
+    }
+
+    /* ========== MOBILE ========== */
+    @media (max-width: 600px) {
+      .editor-container { padding: 8px; gap: 8px; }
+      .app-header { padding: 6px 10px; }
+      .app-header .title { font-size: 14px; }
+      .icon-btn { padding: 4px 8px; font-size: 12px; }
+      .filename-wrapper input { width: 70px; }
+      .filename-wrapper label { display: none; }
+      .filename-wrapper { margin-left: 0; }
+      .file-ext-select { padding: 4px 6px; font-size: 12px; }
+      .preview-btn { padding: 4px 10px; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="title">HTML Editor</div>
+    <div class="header-actions">
+      <button id="btn-clear" class="icon-btn" title="Clear editor">✕</button>
+      <button id="btn-preview" class="preview-btn">➤ Preview</button>
+    </div>
+  </header>
+
+  <main class="editor-container">
+    <div class="toolbar">
+      <button id="btn-copy" class="tool-btn">Copy</button>
+      <button id="btn-paste" class="tool-btn">Paste</button>
+      <div class="filename-wrapper">
+        <label for="filename-input">File name:</label>
+        <input type="text" id="filename-input" value="index" spellcheck="false" />
+        <select id="file-ext-select" class="file-ext-select" title="File extension">
+          <option value=".html" selected>.html</option>
+          <option value=".txt">.txt</option>
+        </select>
+        <button id="btn-download" class="tool-btn primary">Download</button>
+      </div>
+    </div>
+
+    <div class="editor-box">
+      <div class="pane-label">Code</div>
+      <textarea id="code-input" class="code-input" spellcheck="false" placeholder="Write or paste HTML here..."></textarea>
+    </div>
+  </main>
+
+  <!-- Preview Overlay -->
+  <div id="preview-overlay" class="preview-overlay">
+    <div class="preview-header">
+      <h2>Preview</h2>
+      <button id="preview-close" class="preview-close">✕ Close</button>
+    </div>
+    <iframe id="preview-frame" class="preview-frame" sandbox="allow-same-origin" title="Preview"></iframe>
+    <div class="preview-footer">
+      <button id="preview-open-new-tab">Open in new tab</button>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const codeInput = document.getElementById('code-input');
+      const btnClear = document.getElementById('btn-clear');
+      const btnCopy = document.getElementById('btn-copy');
+      const btnPaste = document.getElementById('btn-paste');
+      const btnPreview = document.getElementById('btn-preview');
+      const btnDownload = document.getElementById('btn-download');
+      const filenameInput = document.getElementById('filename-input');
+      const fileExtSelect = document.getElementById('file-ext-select');
+
+      const previewOverlay = document.getElementById('preview-overlay');
+      const previewFrame = document.getElementById('preview-frame');
+      const btnPreviewClose = document.getElementById('preview-close');
+      const btnPreviewOpenNewTab = document.getElementById('preview-open-new-tab');
+
+      // --- Clear ---
+      btnClear.addEventListener('click', () => {
+        if (codeInput.value && confirm('Clear the editor? This cannot be undone.')) {
+          codeInput.value = '';
+          codeInput.focus();
+        } else if (!codeInput.value) {
+          codeInput.focus();
+        }
+      });
+
+      // --- Copy ---
+      btnCopy.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(codeInput.value);
+          const original = btnCopy.textContent;
+          btnCopy.textContent = 'Copied';
+          setTimeout(() => btnCopy.textContent = original, 1200);
+        } catch (err) {
+          codeInput.select();
+          document.execCommand('copy');
+          alert('Copied to clipboard.');
+        }
+      });
+
+      // --- Paste ---
+      btnPaste.addEventListener('click', async () => {
+        try {
+          const text = await navigator.clipboard.readText();
+          const start = codeInput.selectionStart;
+          const end = codeInput.selectionEnd;
+          codeInput.value = codeInput.value.substring(0, start) + text + codeInput.value.substring(end);
+          codeInput.selectionStart = codeInput.selectionEnd = start + text.length;
+          codeInput.focus();
+        } catch (err) {
+          alert('Clipboard access denied. Please paste manually with Ctrl+V / Cmd+V.');
+        }
+      });
+
+      // --- Preview (overlay) ---
+      btnPreview.addEventListener('click', () => {
+        const html = codeInput.value;
+        if (!html.trim()) {
+          alert('Nothing to preview.');
+          return;
+        }
+        previewFrame.srcdoc = html;
+        previewOverlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      });
+
+      // --- Close preview overlay ---
+      btnPreviewClose.addEventListener('click', () => {
+        previewOverlay.classList.remove('active');
+        document.body.style.overflow = '';
+      });
+
+      previewOverlay.addEventListener('click', (e) => {
+        if (e.target === previewOverlay) {
+          previewOverlay.classList.remove('active');
+          document.body.style.overflow = '';
+        }
+      });
+
+      // --- Open in new tab from overlay ---
+      btnPreviewOpenNewTab.addEventListener('click', () => {
+        const html = codeInput.value;
+        if (!html.trim()) return;
+        const blob = new Blob([html], { type: 'text/html' });
+        const url = URL.createObjectURL(blob);
+        window.open(url, '_blank');
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+      });
+
+      // --- Download ---
+      btnDownload.addEventListener('click', () => {
+        const html = codeInput.value;
+        if (!html.trim()) {
+          alert('Nothing to download.');
+          return;
+        }
+        const filename = filenameInput.value.trim() || 'index';
+        const extension = fileExtSelect.value;
+        const blob = new Blob([html], { type: 'text/html' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename + extension;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+
+      // --- Keyboard shortcuts ---
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+          e.preventDefault();
+          btnDownload.click();
+        }
+        if (e.key === 'Escape' && previewOverlay.classList.contains('active')) {
+          previewOverlay.classList.remove('active');
+          document.body.style.overflow = '';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
