@@ -124,7 +124,7 @@
       margin: 0 auto;
       width: 100%;
       min-height: 0;
-      overflow: hidden; /* Prevents children from expanding */
+      overflow: hidden;
     }
 
     /* ========== TOOLBAR ========== */
@@ -134,10 +134,7 @@
       gap: 8px;
       flex-shrink: 0;
       align-items: center;
-      position: sticky;
-      top: 0;
       background: #ffffff;
-      z-index: 5;
       padding: 4px 0;
     }
     .tool-btn {
@@ -205,21 +202,9 @@
       border-color: #0969da;
       box-shadow: 0 0 0 3px rgba(9, 105, 218, 0.1);
     }
-    .file-ext-select {
-      border: 1px solid #d0d7de;
-      border-radius: 6px;
-      padding: 5px 8px;
-      font-size: 12px;
-      font-family: 'SFMono-Regular', Consolas, monospace;
-      background: #ffffff;
-      color: #24292f;
-      cursor: pointer;
-      outline: none;
-      transition: border-color 0.15s, box-shadow 0.15s;
-    }
-    .file-ext-select:focus {
-      border-color: #0969da;
-      box-shadow: 0 0 0 3px rgba(9, 105, 218, 0.1);
+    .filename-wrapper .file-ext {
+      color: #57606a;
+      font-weight: 500;
     }
 
     /* ========== EDITOR AREA ========== */
@@ -294,7 +279,6 @@
       color: #24292f;
       margin: 0;
     }
-    /* Red close button */
     .preview-close {
       background: #d73a49;
       border: 1px solid #d73a49;
@@ -351,7 +335,6 @@
       .filename-wrapper input { width: 70px; }
       .filename-wrapper label { display: none; }
       .filename-wrapper { margin-left: 0; }
-      .file-ext-select { padding: 4px 6px; font-size: 12px; }
       .preview-btn { padding: 4px 10px; font-size: 12px; }
     }
   </style>
@@ -373,10 +356,7 @@
       <div class="filename-wrapper">
         <label for="filename-input">File name:</label>
         <input type="text" id="filename-input" value="index" spellcheck="false" />
-        <select id="file-ext-select" class="file-ext-select" title="File extension">
-          <option value=".html" selected>.html</option>
-          <option value=".txt">.txt</option>
-        </select>
+        <span class="file-ext">.html</span>
         <button id="btn-download" class="tool-btn primary">Download</button>
       </div>
     </div>
@@ -408,7 +388,6 @@
       const btnPreview = document.getElementById('btn-preview');
       const btnDownload = document.getElementById('btn-download');
       const filenameInput = document.getElementById('filename-input');
-      const fileExtSelect = document.getElementById('file-ext-select');
 
       const previewOverlay = document.getElementById('preview-overlay');
       const previewFrame = document.getElementById('preview-frame');
@@ -488,7 +467,7 @@
         setTimeout(() => URL.revokeObjectURL(url), 5000);
       });
 
-      // --- Download ---
+      // --- Download (always .html) ---
       btnDownload.addEventListener('click', () => {
         const html = codeInput.value;
         if (!html.trim()) {
@@ -496,12 +475,11 @@
           return;
         }
         const filename = filenameInput.value.trim() || 'index';
-        const extension = fileExtSelect.value;
         const blob = new Blob([html], { type: 'text/html' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = filename + extension;
+        a.download = filename + '.html';
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
